@@ -72,16 +72,370 @@
             padding: 25px;
             border-radius: 8px;
             border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+            border-left: 4px solid #764ba2;
         }
         
         .feature-card h3 {
             color: #333;
             margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .feature-card:hover h3 {
+            color: #667eea;
         }
         
         .feature-card p {
             color: #666;
             font-size: 0.95em;
+        }
+        
+        /* Recipe of the Day Styles */
+        .recipe-of-the-day-container {
+            margin: 30px 0 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            border-radius: 12px;
+            border: 2px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+        }
+        
+        .rotd-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .rotd-header h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+        
+        .rotd-date {
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+        
+        .rotd-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .rotd-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+        }
+        
+        .rotd-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .rotd-recipe-name {
+            font-size: 1.8em;
+            color: #333;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .rotd-cuisine {
+            font-size: 1.5em;
+            margin: 0;
+        }
+        
+        .rotd-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+        
+        .rotd-meta {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .rotd-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .rotd-meta-item strong {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .rotd-actions {
+            text-align: center;
+        }
+        
+        .rotd-view-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .rotd-view-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+        }
+        
+        .rotd-loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-style: italic;
+        }
+        
+        .rotd-error {
+            text-align: center;
+            padding: 30px;
+            color: #dc3545;
+            background: #f8d7da;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .rotd-recipe-name {
+                font-size: 1.5em;
+            }
+            
+            .rotd-card {
+                padding: 20px;
+            }
+            
+            .rotd-meta {
+                gap: 15px;
+            }
+        }
+        
+        /* Search Section Styles */
+        .search-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+        }
+        
+        .search-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .search-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-box:focus {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        
+        .search-box::placeholder {
+            color: #999;
+        }
+        
+        .search-results {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 100;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .search-results.show {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-item:hover,
+        .search-result-item.highlighted {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .result-main {
+            flex: 1;
+        }
+        
+        .result-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .result-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .result-cuisine {
+            color: #667eea;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .difficulty-badge.easy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .difficulty-badge.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .difficulty-badge.hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .no-results {
+            padding: 30px 20px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .no-results-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .loading-indicator {
+            display: none;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 0.9em;
+            pointer-events: none;
+        }
+        
+        .loading-indicator.show {
+            display: block;
+        }
+        
+        .loading-indicator span {
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Responsive adjustments for mobile */
+        @media (max-width: 768px) {
+            .search-section {
+                padding: 20px 15px;
+            }
+            
+            .search-box {
+                padding: 12px 15px;
+                font-size: 0.95em;
+            }
+            
+            .search-result-item {
+                padding: 12px 15px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .result-meta {
+                margin-top: 5px;
+            }
         }
         
         .api-section {
@@ -163,6 +517,17 @@
                 <p>Learn to use GitHub Copilot by building features for this recipe recommendation application</p>
             </div>
             
+            <!-- Recipe of the Day Section -->
+            <div class="recipe-of-the-day-container">
+                <div class="rotd-header">
+                    <h2>🌟 Recipe of the Day 🌟</h2>
+                    <p class="rotd-date" id="rotdDate"></p>
+                </div>
+                <div id="rotdContent">
+                    <div class="rotd-loading">Loading today's featured recipe...</div>
+                </div>
+            </div>
+            
             <div class="features">
                 <div class="feature-card">
                     <h3>📦 Pantry Management</h3>
@@ -183,6 +548,28 @@
                 <div class="feature-card">
                     <h3>🔍 Advanced Search</h3>
                     <p>Filter recipes by difficulty, cuisine type, and cooking time</p>
+                </div>
+            </div>
+            
+            <!-- Recipe Search Section -->
+            <div class="search-section">
+                <h2>🔍 Search Recipes</h2>
+                <p class="search-description">Find recipes by name, cuisine type, or description</p>
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="recipeSearch" 
+                        class="search-box" 
+                        placeholder="Search recipes by name, cuisine, or description..."
+                        autocomplete="off"
+                        aria-label="Search recipes"
+                        aria-autocomplete="list"
+                        aria-controls="searchResults"
+                        aria-expanded="false">
+                    <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+                    <div class="loading-indicator" id="loadingIndicator">
+                        <span>Searching...</span>
+                    </div>
                 </div>
             </div>
             
@@ -239,5 +626,330 @@
             <p>Access H2 Console at: <a href="/h2-console" target="_blank">/h2-console</a></p>
         </footer>
     </div>
+    
+    <script>
+        /**
+         * Escape HTML to prevent XSS
+         * This utility function is used by both search and Recipe of the Day features
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        /**
+         * Recipe Search with Autocomplete and Recipe of the Day
+         * Provides real-time search suggestions as users type and fetches daily featured recipe
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load Recipe of the Day on page load
+            fetchRecipeOfTheDay();
+            
+            const searchInput = document.getElementById('recipeSearch');
+            const searchResults = document.getElementById('searchResults');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            let currentHighlightIndex = -1;
+            let searchTimeout = null;
+            
+            /**
+             * Debounce function to limit API calls
+             * Waits 300ms after user stops typing before making request
+             */
+            function debounce(func, delay) {
+                return function(...args) {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => func.apply(this, args), delay);
+                };
+            }
+            
+            /**
+             * Perform search via API
+             */
+            async function searchRecipes(query) {
+                if (!query || query.trim().length < 2) {
+                    hideResults();
+                    return;
+                }
+                
+                try {
+                    // Show loading indicator
+                    loadingIndicator.classList.add('show');
+                    
+                    const response = await fetch(`/api/recipes/search?query=${encodeURIComponent(query)}`);
+                    
+                    if (!response.ok) {
+                        throw new Error('Search request failed');
+                    }
+                    
+                    const recipes = await response.json();
+                    displayResults(recipes);
+                    
+                } catch (error) {
+                    console.error('Error searching recipes:', error);
+                    showError('Unable to search recipes. Please try again.');
+                } finally {
+                    loadingIndicator.classList.remove('show');
+                }
+            }
+            
+            /**
+             * Display search results in dropdown
+             */
+            function displayResults(recipes) {
+                searchResults.innerHTML = '';
+                currentHighlightIndex = -1;
+                
+                if (recipes.length === 0) {
+                    searchResults.innerHTML = `
+                        <div class="no-results">
+                            <div class="no-results-icon">🔍</div>
+                            <div>No recipes found</div>
+                            <div style="font-size: 0.9em; margin-top: 5px; color: #999;">
+                                Try searching for another term
+                            </div>
+                        </div>
+                    `;
+                    searchResults.classList.add('show');
+                    searchInput.setAttribute('aria-expanded', 'true');
+                    return;
+                }
+                
+                // Limit to 7 results for better UX
+                const limitedRecipes = recipes.slice(0, 7);
+                
+                limitedRecipes.forEach((recipe, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.setAttribute('role', 'option');
+                    item.setAttribute('id', `result-${index}`);
+                    item.dataset.recipeId = recipe.id;
+                    
+                    const difficultyClass = recipe.difficultyLevel ? recipe.difficultyLevel.toLowerCase() : 'medium';
+                    
+                    item.innerHTML = `
+                        <div class="result-main">
+                            <div class="result-name">${escapeHtml(recipe.name)}</div>
+                            <div class="result-meta">
+                                <span class="result-cuisine">🌍 ${escapeHtml(recipe.cuisineType)}</span>
+                                <span class="difficulty-badge ${difficultyClass}">
+                                    ${escapeHtml(recipe.difficultyLevel)}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Click handler - navigate to recipes page with recipe ID
+                    item.addEventListener('click', () => {
+                        window.location.href = `/recipes?highlight=${recipe.id}`;
+                    });
+                    
+                    searchResults.appendChild(item);
+                });
+                
+                searchResults.classList.add('show');
+                searchInput.setAttribute('aria-expanded', 'true');
+                
+                // Show info if more results available
+                if (recipes.length > 7) {
+                    const moreInfo = document.createElement('div');
+                    moreInfo.style.cssText = 'padding: 10px 20px; background: #f8f9fa; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #e0e0e0;';
+                    moreInfo.textContent = `+${recipes.length - 7} more results available`;
+                    searchResults.appendChild(moreInfo);
+                }
+            }
+            
+            /**
+             * Show error message
+             */
+            function showError(message) {
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">⚠️</div>
+                        <div>${escapeHtml(message)}</div>
+                    </div>
+                `;
+                searchResults.classList.add('show');
+                searchInput.setAttribute('aria-expanded', 'true');
+            }
+            
+            /**
+             * Hide results dropdown
+             */
+            function hideResults() {
+                searchResults.classList.remove('show');
+                searchResults.innerHTML = '';
+                searchInput.setAttribute('aria-expanded', 'false');
+                currentHighlightIndex = -1;
+            }
+            
+            /**
+             * Highlight result item for keyboard navigation
+             */
+            function highlightResult(index) {
+                const items = searchResults.querySelectorAll('.search-result-item');
+                
+                // Remove previous highlight
+                items.forEach(item => item.classList.remove('highlighted'));
+                
+                if (index >= 0 && index < items.length) {
+                    items[index].classList.add('highlighted');
+                    items[index].scrollIntoView({ block: 'nearest' });
+                    searchInput.setAttribute('aria-activedescendant', `result-${index}`);
+                    currentHighlightIndex = index;
+                } else {
+                    searchInput.removeAttribute('aria-activedescendant');
+                    currentHighlightIndex = -1;
+                }
+            }
+            
+            // Event Listeners
+            
+            // Search input with debounce
+            searchInput.addEventListener('input', debounce(function(e) {
+                searchRecipes(e.target.value);
+            }, 300));
+            
+            // Keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                const items = searchResults.querySelectorAll('.search-result-item');
+                
+                switch(e.key) {
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        if (items.length > 0) {
+                            highlightResult(Math.min(currentHighlightIndex + 1, items.length - 1));
+                        }
+                        break;
+                        
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        if (items.length > 0) {
+                            highlightResult(Math.max(currentHighlightIndex - 1, 0));
+                        }
+                        break;
+                        
+                    case 'Enter':
+                        e.preventDefault();
+                        if (currentHighlightIndex >= 0 && currentHighlightIndex < items.length) {
+                            items[currentHighlightIndex].click();
+                        }
+                        break;
+                        
+                    case 'Escape':
+                        e.preventDefault();
+                        hideResults();
+                        searchInput.blur();
+                        break;
+                }
+            });
+            
+            // Click outside to close
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    hideResults();
+                }
+            });
+            
+            // Clear results when input is cleared
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim().length >= 2) {
+                    searchRecipes(this.value);
+                }
+            });
+        });
+        
+        /**
+         * Fetch and display Recipe of the Day
+         * Uses date-based selection to show the same recipe to all users on a given day
+         */
+        async function fetchRecipeOfTheDay() {
+            const rotdContent = document.getElementById('rotdContent');
+            const rotdDate = document.getElementById('rotdDate');
+            
+            // Set current date
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            rotdDate.textContent = today.toLocaleDateString('en-US', options);
+            
+            try {
+                const response = await fetch('/api/recipes/recipe-of-the-day');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch recipe of the day');
+                }
+                
+                const recipe = await response.json();
+                displayRecipeOfTheDay(recipe);
+                
+            } catch (error) {
+                console.error('Error fetching recipe of the day:', error);
+                rotdContent.innerHTML = `
+                    <div class="rotd-error">
+                        <p>Unable to load today's featured recipe. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        /**
+         * Display the Recipe of the Day in the UI
+         * @param {Object} recipe - The recipe object to display
+         */
+        function displayRecipeOfTheDay(recipe) {
+            const rotdContent = document.getElementById('rotdContent');
+            
+            // Escape HTML to prevent XSS
+            const name = escapeHtml(recipe.name);
+            const description = escapeHtml(recipe.description);
+            const cuisine = escapeHtml(recipe.cuisineType);
+            const difficulty = recipe.difficultyLevel.toLowerCase();
+            const totalTime = recipe.prepTime + recipe.cookTime;
+            
+            // Get cuisine emoji (simple mapping)
+            const cuisineEmojis = {
+                'italian': '🇮🇹',
+                'american': '🇺🇸',
+                'asian': '🥢',
+                'mexican': '🇲🇽',
+                'french': '🇫🇷',
+                'indian': '🇮🇳',
+                'mediterranean': '🌊'
+            };
+            const cuisineEmoji = cuisineEmojis[cuisine.toLowerCase()] || '🍽️';
+            
+            rotdContent.innerHTML = `
+                <div class="rotd-card">
+                    <div class="rotd-card-header">
+                        <h3 class="rotd-recipe-name">${name}</h3>
+                        <span class="rotd-cuisine">${cuisineEmoji}</span>
+                    </div>
+                    <p class="rotd-description">${description}</p>
+                    <div class="rotd-meta">
+                        <div class="rotd-meta-item">
+                            <span>⏱️</span>
+                            <span><strong>Total Time:</strong> ${totalTime} min</span>
+                        </div>
+                        <div class="rotd-meta-item">
+                            <span class="difficulty-badge ${difficulty}">${escapeHtml(recipe.difficultyLevel)}</span>
+                        </div>
+                        <div class="rotd-meta-item">
+                            <span>👥</span>
+                            <span><strong>Servings:</strong> ${recipe.servings}</span>
+                        </div>
+                        <div class="rotd-meta-item">
+                            <span>🍴</span>
+                            <span><strong>Cuisine:</strong> ${cuisine}</span>
+                        </div>
+                    </div>
+                    <div class="rotd-actions">
+                        <a href="/recipes?highlight=${recipe.id}" class="rotd-view-button">
+                            View Full Recipe →
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
 </body>
 </html>

@@ -35,8 +35,15 @@ public class RecipeService {
         return recipeRepository.findByCuisineType(cuisineType);
     }
     
+    /**
+     * Search recipes by name, cuisine type, or description
+     * This enhanced search method supports the autocomplete feature on the home page
+     * @param searchTerm the search term to match against recipe fields
+     * @return list of recipes matching the search term
+     */
     public List<Recipe> searchRecipes(String searchTerm) {
-        return recipeRepository.findByNameContainingIgnoreCase(searchTerm);
+        return recipeRepository.findByNameContainingIgnoreCaseOrCuisineTypeContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+            searchTerm, searchTerm, searchTerm);
     }
     
     public Recipe saveRecipe(Recipe recipe) {
@@ -45,6 +52,28 @@ public class RecipeService {
     
     public void deleteRecipe(Long id) {
         recipeRepository.deleteById(id);
+    }
+    
+    /**
+     * Get the Recipe of the Day using date-based deterministic selection
+     * Uses the current date as a seed to select the same recipe for all users on a given day
+     * The selection rotates daily based on the epoch day modulo total recipe count
+     * @return Optional containing the recipe of the day, or empty if no recipes exist
+     */
+    public Optional<Recipe> getRecipeOfTheDay() {
+        long totalRecipes = recipeRepository.count();
+        
+        if (totalRecipes == 0) {
+            return Optional.empty();
+        }
+        
+        // Use current date as seed for deterministic daily rotation
+        long daysSinceEpoch = java.time.LocalDate.now().toEpochDay();
+        int recipeIndex = (int) (daysSinceEpoch % totalRecipes);
+        
+        // Fetch all recipes and return the one at the calculated index
+        List<Recipe> allRecipes = recipeRepository.findAll();
+        return Optional.of(allRecipes.get(recipeIndex));
     }
     
     /**

@@ -2,8 +2,6 @@ package com.coveros.training.flavorhub.repository;
 
 import com.coveros.training.flavorhub.model.Recipe;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -28,6 +26,13 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
      * Find recipes with names containing the search term (case-insensitive)
      */
     List<Recipe> findByNameContainingIgnoreCase(String searchTerm);
+    
+    /**
+     * Find recipes by searching across name, cuisine type, and description (case-insensitive)
+     * This provides enhanced search capabilities for autocomplete functionality
+     */
+    List<Recipe> findByNameContainingIgnoreCaseOrCuisineTypeContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+        String name, String cuisineType, String description);
     
     /**
      * Find recipes that can be made in a specific time (total time = prep + cook)

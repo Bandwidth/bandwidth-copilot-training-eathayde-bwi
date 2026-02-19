@@ -42,6 +42,19 @@ public class RecipeController {
     }
     
     /**
+     * Get the Recipe of the Day
+     * Returns a deterministic recipe that changes daily based on the current date
+     * All users will see the same recipe on a given day
+     * @return ResponseEntity containing the recipe of the day, or 404 if no recipes exist
+     */
+    @GetMapping("/recipe-of-the-day")
+    public ResponseEntity<Recipe> getRecipeOfTheDay() {
+        return recipeService.getRecipeOfTheDay()
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+    
+    /**
      * Get recipes by difficulty level
      * NOTE: Workshop participants will implement this endpoint using Copilot
      */

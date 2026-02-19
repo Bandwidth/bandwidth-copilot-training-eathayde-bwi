@@ -181,6 +181,18 @@
             background: #5568d3;
         }
         
+        /* Highlight animation for searched recipe */
+        @keyframes highlight {
+            0%, 100% {
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+                transform: scale(1.02);
+            }
+        }
+        
         .no-recipes {
             text-align: center;
             padding: 60px 20px;
@@ -190,6 +202,233 @@
         .no-recipes h2 {
             color: #667eea;
             margin-bottom: 10px;
+        }
+        
+        /* Recipe Detail Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .modal-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0.95;
+        }
+        
+        .modal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .recipe-section {
+            margin-bottom: 30px;
+        }
+        
+        .recipe-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recipe-description-full {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .ingredients-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .ingredient-item {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .ingredient-item::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .ingredient-details {
+            flex: 1;
+        }
+        
+        .ingredient-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .ingredient-amount {
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        .ingredient-notes {
+            color: #999;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+        
+        .instruction-step {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            position: relative;
+            padding-left: 60px;
+        }
+        
+        .instruction-step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .loading-modal {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+        
+        .loading-spinner {
+            font-size: 2em;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 0;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .ingredients-list {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -240,10 +479,328 @@
         </div>
     </div>
     
+    <!-- Recipe Detail Modal -->
+    <div class="modal-overlay" id="recipeModal">
+        <div class="modal-content" id="modalContent">
+            <!-- Modal content will be dynamically populated -->
+        </div>
+    </div>
+    
     <script>
-        // TODO: Add JavaScript to fetch and display recipes from API
-        // TODO: Implement filtering functionality
-        // TODO: Add search functionality
+        /**
+         * Recipe browsing and filtering functionality
+         */
+        let allRecipes = [];
+        let filteredRecipes = [];
+        
+        /**
+         * Fetch all recipes from API on page load
+         */
+        async function loadRecipes() {
+            try {
+                const response = await fetch('/api/recipes');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch recipes');
+                }
+                
+                allRecipes = await response.json();
+                filteredRecipes = [...allRecipes];
+                displayRecipes(filteredRecipes);
+                
+                // Check if we should highlight a specific recipe from search
+                const urlParams = new URLSearchParams(window.location.search);
+                const highlightId = urlParams.get('highlight');
+                if (highlightId) {
+                    scrollToRecipe(highlightId);
+                }
+                
+            } catch (error) {
+                console.error('Error loading recipes:', error);
+                showError('Unable to load recipes. Please refresh the page.');
+            }
+        }
+        
+        /**
+         * Display recipes in the grid
+         * @param {Array} recipes - Array of recipe objects to display
+         */
+        function displayRecipes(recipes) {
+            const grid = document.getElementById('recipesGrid');
+            
+            if (recipes.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-recipes">
+                        <h2>No Recipes Found</h2>
+                        <p>Try adjusting your filters or check back later!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = recipes.map(recipe => `
+                <div class="recipe-card" id="recipe-${recipe.id}" data-recipe-id="${recipe.id}">
+                    <div class="recipe-header">
+                        <h3>${escapeHtml(recipe.name)}</h3>
+                        <div class="recipe-cuisine">🌍 ${escapeHtml(recipe.cuisineType)}</div>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-meta">
+                            <span>⏱️ ${recipe.prepTime + recipe.cookTime} min</span>
+                            <span class="difficulty ${recipe.difficultyLevel.toLowerCase()}">
+                                ${escapeHtml(recipe.difficultyLevel)}
+                            </span>
+                        </div>
+                        <div class="recipe-description">
+                            ${escapeHtml(recipe.description)}
+                        </div>
+                        <div class="recipe-footer">
+                            <span class="servings">🍽️ Serves ${recipe.servings}</span>
+                            <a href="#" class="view-recipe" data-recipe-id="${recipe.id}">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add click handlers to "View Details" buttons
+            document.querySelectorAll('.view-recipe').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const recipeId = this.getAttribute('data-recipe-id');
+                    showRecipeDetails(recipeId);
+                });
+            });
+        }
+        
+        /**
+         * Show recipe details in modal
+         * @param {string} recipeId - The ID of the recipe to show
+         */
+        async function showRecipeDetails(recipeId) {
+            const modal = document.getElementById('recipeModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Show modal with loading state
+            modalContent.innerHTML = `
+                <div class="loading-modal">
+                    <div class="loading-spinner">⏳</div>
+                    <p>Loading recipe details...</p>
+                </div>
+            `;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            try {
+                const response = await fetch(`/api/recipes/${recipeId}`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch recipe details');
+                }
+                
+                const recipe = await response.json();
+                displayRecipeModal(recipe);
+                
+            } catch (error) {
+                console.error('Error loading recipe details:', error);
+                modalContent.innerHTML = `
+                    <div class="modal-header">
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                        <h2 class="modal-title">⚠️ Error</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p>Unable to load recipe details. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        /**
+         * Display recipe details in modal
+         * @param {Object} recipe - Recipe object with full details
+         */
+        function displayRecipeModal(recipe) {
+            const modalContent = document.getElementById('modalContent');
+            
+            // Build ingredients HTML
+            const ingredientsHtml = recipe.ingredients && recipe.ingredients.length > 0
+                ? recipe.ingredients.map(ing => `
+                    <li class="ingredient-item">
+                        <div class="ingredient-details">
+                            <div>
+                                <span class="ingredient-amount">${ing.quantity || ''} ${ing.unit || ''}</span>
+                                <span class="ingredient-name">${escapeHtml(ing.ingredientName)}</span>
+                            </div>
+                            ${ing.notes ? `<div class="ingredient-notes">${escapeHtml(ing.notes)}</div>` : ''}
+                        </div>
+                    </li>
+                `).join('')
+                : '<p>No ingredients listed</p>';
+            
+            // Build instructions HTML
+            const instructionsHtml = recipe.instructions && recipe.instructions.length > 0
+                ? recipe.instructions.map(instruction => `
+                    <li class="instruction-step">${escapeHtml(instruction)}</li>
+                `).join('')
+                : '<p>No instructions provided</p>';
+            
+            modalContent.innerHTML = `
+                <div class="modal-header">
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                    <h2 class="modal-title">${escapeHtml(recipe.name)}</h2>
+                    <div class="modal-meta">
+                        <div class="modal-meta-item">
+                            <span>🌍</span>
+                            <span>${escapeHtml(recipe.cuisineType)}</span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span>⏱️</span>
+                            <span>${recipe.prepTime + recipe.cookTime} min total</span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span>🍽️</span>
+                            <span>Serves ${recipe.servings}</span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span class="difficulty ${recipe.difficultyLevel.toLowerCase()}">
+                                ${escapeHtml(recipe.difficultyLevel)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    ${recipe.description ? `
+                        <div class="recipe-section">
+                            <h3>📖 Description</h3>
+                            <div class="recipe-description-full">${escapeHtml(recipe.description)}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="recipe-section">
+                        <h3>🛒 Ingredients</h3>
+                        <ul class="ingredients-list">
+                            ${ingredientsHtml}
+                        </ul>
+                    </div>
+                    
+                    <div class="recipe-section">
+                        <h3>👨‍🍳 Instructions</h3>
+                        <ol class="instructions-list">
+                            ${instructionsHtml}
+                        </ol>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * Close the recipe detail modal
+         */
+        function closeModal() {
+            const modal = document.getElementById('recipeModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        
+        /**
+         * Scroll to and highlight a specific recipe
+         * @param {string} recipeId - The ID of the recipe to highlight
+         */
+        function scrollToRecipe(recipeId) {
+            const recipeCard = document.getElementById(`recipe-${recipeId}`);
+            if (recipeCard) {
+                // Smooth scroll to recipe
+                recipeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Add highlight effect
+                recipeCard.style.animation = 'highlight 2s ease-in-out';
+                
+                // Remove animation after it completes
+                setTimeout(() => {
+                    recipeCard.style.animation = '';
+                }, 2000);
+            }
+        }
+        
+        /**
+         * Filter recipes based on current filter values
+         */
+        function applyFilters() {
+            const difficulty = document.getElementById('difficulty').value;
+            const cuisine = document.getElementById('cuisine').value;
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+            
+            filteredRecipes = allRecipes.filter(recipe => {
+                const matchesDifficulty = !difficulty || recipe.difficultyLevel === difficulty;
+                const matchesCuisine = !cuisine || recipe.cuisineType === cuisine;
+                const matchesSearch = !searchTerm || 
+                    recipe.name.toLowerCase().includes(searchTerm) ||
+                    recipe.description.toLowerCase().includes(searchTerm) ||
+                    recipe.cuisineType.toLowerCase().includes(searchTerm);
+                
+                return matchesDifficulty && matchesCuisine && matchesSearch;
+            });
+            
+            displayRecipes(filteredRecipes);
+        }
+        
+        /**
+         * Show error message in the grid
+         * @param {string} message - Error message to display
+         */
+        function showError(message) {
+            const grid = document.getElementById('recipesGrid');
+            grid.innerHTML = `
+                <div class="no-recipes">
+                    <h2>⚠️ Error</h2>
+                    <p>${escapeHtml(message)}</p>
+                </div>
+            `;
+        }
+        
+        /**
+         * Escape HTML to prevent XSS attacks
+         * @param {string} text - Text to escape
+         * @returns {string} Escaped HTML
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load recipes on page load
+            loadRecipes();
+            
+            // Add filter event listeners
+            document.getElementById('difficulty').addEventListener('change', applyFilters);
+            document.getElementById('cuisine').addEventListener('change', applyFilters);
+            
+            // Debounce search input
+            let searchTimeout;
+            document.getElementById('search').addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(applyFilters, 300);
+            });
+            
+            // Modal close handlers
+            const modal = document.getElementById('recipeModal');
+            
+            // Close modal when clicking outside content
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Close modal with ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
+        });
     </script>
 </body>
 </html>
