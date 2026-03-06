@@ -1,14 +1,15 @@
 package com.coveros.training.flavorhub.service;
 
-import com.coveros.training.flavorhub.model.Ingredient;
+import com.coveros.training.flavorhub.exception.EntityNotFoundException;
 import com.coveros.training.flavorhub.model.UserPantry;
-import com.coveros.training.flavorhub.repository.IngredientRepository;
 import com.coveros.training.flavorhub.repository.UserPantryRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -16,41 +17,91 @@ import java.util.Optional;
  */
 @Service
 @RequiredArgsConstructor
-@Transactional
+@Slf4j
 public class UserPantryService {
     
     private final UserPantryRepository userPantryRepository;
-    private final IngredientRepository ingredientRepository;
     
+    @Transactional(readOnly = true)
     public List<UserPantry> getUserPantry(Long userId) {
-        return userPantryRepository.findByUserId(userId);
+        Objects.requireNonNull(userId, "User id cannot be null");
+        
+        log.debug("Fetching pantry items for user: {}", userId);
+        List<UserPantry> pantryItems = userPantryRepository.findByUserId(userId);
+        log.debug("Found {} pantry items for user: {}", pantryItems.size(), userId);
+        return pantryItems;
     }
     
+    @Transactional(readOnly = true)
     public Optional<UserPantry> getPantryItemById(Long id) {
-        return userPantryRepository.findById(id);
+        Objects.requireNonNull(id, "Pantry item id cannot be null");
+        
+        log.debug("Fetching pantry item with id: {}", id);
+        Optional<UserPantry> pantryItem = userPantryRepository.findById(id);
+        if (pantryItem.isPresent()) {
+            log.debug("Pantry item found with id: {}", id);
+        } else {
+            log.warn("Pantry item not found with id: {}", id);
+        }
+        return pantryItem;
     }
     
+    @Transactional
     public UserPantry addPantryItem(UserPantry pantryItem) {
-        return userPantryRepository.save(pantryItem);
+        Objects.requireNonNull(pantryItem, "Pantry item cannot be null");
+        
+        if (pantryItem.getQuantity() == null || pantryItem.getQuantity() < 0) {
+            throw new IllegalArgumentException("Pantry item quantity must be non-negative");
+        }
+        
+        log.info("Adding pantry item for user: {}", pantryItem.getUserId());
+        UserPantry saved = userPantryRepository.save(pantryItem);
+        log.info("Pantry item added with id: {}", saved.getId());
+        return saved;
     }
     
+    @Transactional
     public UserPantry updatePantryItem(Long id, UserPantry updatedPantryItem) {
-        return userPantryRepository.findById(id)
+        Objects.requireNonNull(id, "Pantry item id cannot be null");
+        Objects.requireNonNull(updatedPantryItem, "Updated pantry item cannot be null");
+        
+        if (updatedPantryItem.getQuantity() != null && updatedPantryItem.getQuantity() < 0) {
+            throw new IllegalArgumentException("Pantry item quantity must be non-negative");
+        }
+        
+        log.info("Updating pantry item with id: {}", id);
+        UserPantry updated = userPantryRepository.findById(id)
             .map(existing -> {
                 existing.setQuantity(updatedPantryItem.getQuantity());
                 existing.setUnit(updatedPantryItem.getUnit());
                 existing.setNotes(updatedPantryItem.getNotes());
                 return userPantryRepository.save(existing);
             })
-            .orElseThrow(() -> new RuntimeException("Pantry item not found with id: " + id));
+            .orElseThrow(() -> {
+                log.error("Pantry item not found with id: {}", id);
+                return new EntityNotFoundException("Pantry item not found with id: " + id);
+            });
+        
+        log.info("Pantry item updated with id: {}", id);
+        return updated;
     }
     
+    @Transactional
     public void deletePantryItem(Long id) {
+        Objects.requireNonNull(id, "Pantry item id cannot be null");
+        
+        log.info("Deleting pantry item with id: {}", id);
         userPantryRepository.deleteById(id);
+        log.info("Pantry item deleted with id: {}", id);
     }
     
+    @Transactional
     public void clearUserPantry(Long userId) {
+        Objects.requireNonNull(userId, "User id cannot be null");
+        
+        log.info("Clearing pantry for user: {}", userId);
         userPantryRepository.deleteByUserId(userId);
+        log.info("Pantry cleared for user: {}", userId);
     }
     
     /**

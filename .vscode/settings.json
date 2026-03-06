@@ -1,4 +1,6 @@
 {
   "java.configuration.updateBuildConfiguration": "automatic",
   "java.compile.nullAnalysis.mode": "automatic",
+  "snyk.advanced.organization": "ea73d8a8-9909-4770-8afb-3678f9873d2e",
+  "snyk.advanced.autoSelectOrganization": true,
 }
